@@ -1,13 +1,9 @@
 #include <windows.h>
 
 class Led{
-	int totalDiameter;
-	int rimSize;
-
 
 public:
 	Led();
-	Led(int x, int y);
 	//~Led();
 
 	bool isOn;
@@ -16,6 +12,6 @@ public:
 	int offsetX;
 	int offsetY;
 	void Draw(HDC &hDC);
-	void Erase (HDC &hDC);
-	int Width();
+	int totalDiameter;
+	int rimSize;
 };

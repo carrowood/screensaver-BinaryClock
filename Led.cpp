@@ -6,21 +6,13 @@
 //////////////////////////////////////////////////////
 //  Led Class
 //////////////////////////////////////////////////////
-Led::Led() {
-	posX = 0;	//position relative to top left of clock frame
-	posY = 0;	//position relative to top left of clock frame
-	offsetX = 0;
-	offsetY = 0;
-}
 
-Led::Led(int x, int y) {
-	posX = x;
-	posY = y;
+Led::Led() {
+	rimSize = 4;
+	totalDiameter = 30;
 }
 
 void Led::Draw(HDC &hDC){
-	rimSize = 4;
-	totalDiameter = 30;
 
 	HBRUSH hbrDark;
 	HBRUSH hbrLight;
@@ -57,28 +49,4 @@ void Led::Draw(HDC &hDC){
 	DeleteObject(hbrBlack);
 	DeleteObject(hbrMed);
 
-}
-
-void Led::Erase (HDC &hDC){
-	HBRUSH hbr;
-	HRGN hrgn = CreateEllipticRgn(posX + offsetX, 
-		posY + offsetY, 
-		posX + offsetX + 25, 
-		posY + offsetY + 25);
-
-	hbr = CreateSolidBrush(RGB(00,00,00));
-
-	FillRgn(
-		  hDC,    // handle to device context
-		  hrgn,  // handle to region to be filled
-		  hbr  // handle to brush used to fill the region
-		);
-
-	DeleteObject(hrgn);
-	DeleteObject(hbr);
-
-}
-
-int Led::Width(){
-	return totalDiameter;
 }

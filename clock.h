@@ -13,13 +13,14 @@ class Clock{
 	void UpdateDigitValue(int digit, int value);
 	int GetDigitValue(SYSTEMTIME &st, int digit);
 	void UpdatePosition(HWND hwnd);
-	void Erase(HDC hDC);
 	void DrawFrame(HDC hDC);
 	int deltaValue;
 	int deltaX;
 	int deltaY;
 	int frameLength;
 	int frameHeight;
+	int horizSpace;		//space between leds
+	int vertSpace;		//space between leds
 	bool isPreviewMode;
 	TSaverSettings *ss;
 

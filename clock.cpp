@@ -1,8 +1,6 @@
 #include "clock.h"
 
 #define MASK 0x01
-#define HORIZSPACE 56
-#define VERTSPACE 50
 #define LEDROWS 4
 #define LEDCOLUMNS 6
 
@@ -28,28 +26,42 @@ Clock::Clock(bool isPreviewModeArg, TSaverSettings &ssArg){
 	deltaX=deltaValue;
 	deltaY=deltaValue;
 	isPreviewMode = isPreviewModeArg;
-	ss = &ssArg;
-	frameLength = LEDCOLUMNS * HORIZSPACE;
-	if(ss->bShowCheat){
-		frameHeight = (LEDROWS + 1) * VERTSPACE;
+	ss = &ssArg;	
+
+	if(isPreviewMode){
+		horizSpace = LEDCOLUMNS *2;
+		vertSpace = LEDROWS *2;	
 	}else{
-		frameHeight = LEDROWS * VERTSPACE;
+		horizSpace = LEDCOLUMNS * 10;
+		vertSpace = LEDROWS * 12;	
 	}
 
+	frameLength = LEDCOLUMNS * horizSpace;
+
+	if(ss->bShowCheat){
+		frameHeight = (LEDROWS + 1) * vertSpace;
+	}else{
+		frameHeight = LEDROWS * vertSpace;
+	}
+
+	//create and position leds
 	for(int i=0; i<LEDCOLUMNS; i++){
 
 		for(int j=0; j<LEDROWS; j++){
-			Led *l = new Led((i*HORIZSPACE) + 13, 
-				(j*VERTSPACE) + 10);
+			Led *l = new Led();
+			if(isPreviewMode){
+				l->totalDiameter=8;
+				l->rimSize=2;	
+			}
+			l->posX = (i*horizSpace) + (l->totalDiameter / 2);
+			l->posY = (j*vertSpace) + (l->totalDiameter / 2);
 			leds[i][j]  = l;
 		}
 
 		Led *l = leds[i][3];
-		//int ledWidth = l->Width;
-		//int digitPosX = l->posX + (ledWidth / 2);
-		//int digitPosY = l->posY + (ledWidth / 2);
-		int digitPosX = l->posX + 11;
-		int digitPosY = (LEDROWS*VERTSPACE) + 13;
+
+		int digitPosX = l->posX + (l->totalDiameter / 2) -3;
+		int digitPosY = l->posY + vertSpace;
 		Digit *digit = new Digit(digitPosX,digitPosY);
 		digits[i]  = digit;
 	}
@@ -150,7 +162,7 @@ void Clock::Draw(HWND hWnd){
 			l->offsetY = posY;
 			l->Draw(hdcMem);
 		}
-		if(ss->bShowCheat){
+		if(ss->bShowCheat & !(isPreviewMode)){
 			Digit *digit = digits[i];
 			digit->offsetX = posX;
 			digit->offsetY = posY;
@@ -200,16 +212,6 @@ void Clock::DrawFrame(HDC hDC){
 	rc.bottom = posY + frameHeight;
 	FillRect(hDC, &rc, CreateSolidBrush(RGB(15,15,15)));
 
-}
-
-
-void Clock::Erase(HDC hDC){
-	RECT rc;
-	rc.left = posX;
-	rc.top = posY;
-	rc.right = posX + frameLength;
-	rc.bottom = posY + frameHeight;
-	FillRect(hDC, &rc, (HBRUSH)GetStockObject(BLACK_BRUSH)); 
 }
 
 void Clock::UpdateTime(){
@@ -295,20 +297,14 @@ int Clock::GetDigitValue(SYSTEMTIME &st, int digitPosition){
 int Clock::SetRefreshFrequency(){
 	int milliSecs;
 	int iSpeed = (((ss->iSpeed+1)-5)) * (-5);
-	milliSecs = iSpeed * 10;
+	
 
 	if (isPreviewMode){
-		milliSecs = milliSecs/2;
+		milliSecs = iSpeed * 20;
+	}else{
+		milliSecs = iSpeed * 10;
 	}
 
 	return milliSecs;
 }
 
-/*
-void Clock::EraseScreen(HWND hWnd){
-	RECT rc;
-	GetClientRect(hWnd, &rc);
-	HDC hDC = GetDC(hWnd); // Get the DC for the window
-	FillRect(hDC, &rc, (HBRUSH)GetStockObject(BLACK_BRUSH));
-	DeleteDC(hDC);
-}*/

@@ -122,8 +122,6 @@ LRESULT CALLBACK ScreenSaverProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
 		return 0;
 	
     case WM_ERASEBKGND:        
-		// Seed the random number generator
-        srand(GetTickCount());
 		
 		// Tell windows to send us timer messages at 50ms intervals
         //wTimer = SetTimer(hWnd, 0, 0, NULL);  
@@ -144,6 +142,7 @@ void InitSS(){
 		ss=new TSaverSettings();
 		ss->ReadConfigRegistry(REGSTR_PATH_CONFIG);
 	}
-
-	clock = new Clock(fChildPreview==1, *ss);
+	if(clock==NULL){
+		clock = new Clock(fChildPreview==1, *ss);
+	}
 }
