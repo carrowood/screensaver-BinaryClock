@@ -61,25 +61,33 @@ IDI_ICON1               ICON    DISCARDABLE     "scricon1.ico"
 // Dialog
 //
 
-DLG_SCRNSAVECONFIGURE DIALOG DISCARDABLE  0, 0, 186, 155
+DLG_SCRNSAVECONFIGURE DIALOG DISCARDABLE  0, 0, 186, 249
 STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Configuration"
 FONT 8, "MS Sans Serif"
 BEGIN
-    DEFPUSHBUTTON   "OK",IDOK,23,128,50,14
-    PUSHBUTTON      "Cancel",IDCANCEL,111,128,50,14
-    LTEXT           "Slow",IDC_STATIC,24,24,23,8
-    GROUPBOX        "Controls",IDC_STATIC,13,13,160,107
-    LTEXT           "Fast",IDC_STATIC,137,24,23,8
+    DEFPUSHBUTTON   "OK",IDOK,22,220,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,110,220,50,14
+    LTEXT           "Slow",IDC_STATIC,24,20,23,8
+    GROUPBOX        "Controls",IDC_STATIC,13,7,160,101
+    LTEXT           "Fast",IDC_STATIC,137,20,23,8
     CONTROL         "Show screen saver Info",IDC_SHOWINFO,"Button",
                     BS_AUTOCHECKBOX | WS_TABSTOP,17,63,91,10
     CONTROL         "Slider1",IDC_SPEED,"msctls_trackbar32",TBS_BOTH | 
-                    WS_TABSTOP,29,34,127,25
+                    WS_TABSTOP,29,30,127,25
     CONTROL         "Display digital time as well as binary? (Cheat)",
                     IDC_SHOWCHEAT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,17,
                     78,155,10
     CONTROL         "Display the clock frame?",IDC_SHOWFRAME,"Button",
                     BS_AUTOCHECKBOX | WS_TABSTOP,18,94,147,10
+    PUSHBUTTON      "Frame",IDC_FRAMECOLOR,95,142,73,14
+    PUSHBUTTON      "LED On",IDC_LEDONCOLOR,17,142,73,14
+    PUSHBUTTON      "LED Rim",IDC_LEDRIMCOLOR,17,161,73,14
+    PUSHBUTTON      "Background",IDC_BACKCOLOR,95,122,73,14
+    PUSHBUTTON      "LED Off",IDC_LEDOFFCOLOR,17,122,73,14
+    GROUPBOX        "Colors",IDC_STATIC,13,112,159,70
+    PUSHBUTTON      "Cheat Text",IDC_CHEATCOLOR,95,161,73,14
+    PUSHBUTTON      "Set Defaults",IDC_BTN_DEFAULT,63,190,50,14
 END
 
 
@@ -96,7 +104,7 @@ BEGIN
         LEFTMARGIN, 7
         RIGHTMARGIN, 179
         TOPMARGIN, 7
-        BOTTOMMARGIN, 148
+        BOTTOMMARGIN, 242
     END
 END
 #endif    // APSTUDIO_INVOKED

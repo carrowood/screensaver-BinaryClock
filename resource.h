@@ -21,6 +21,13 @@
 #define IDC_SHOWINFO                    1023
 #define IDC_SHOWCHEAT                   1024
 #define IDC_SHOWFRAME                   1025
+#define IDC_FRAMECOLOR                  1026
+#define IDC_LEDONCOLOR                  1027
+#define IDC_LEDRIMCOLOR                 1028
+#define IDC_BACKCOLOR                   1029
+#define IDC_LEDOFFCOLOR                 1030
+#define IDC_CHEATCOLOR                  1031
+#define IDC_BTN_DEFAULT                 1032
 #define DLG_SCRNSAVECONFIGURE           2003
 
 // Next default values for new objects
@@ -29,7 +36,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        131
 #define _APS_NEXT_COMMAND_VALUE         124
-#define _APS_NEXT_CONTROL_VALUE         1026
+#define _APS_NEXT_CONTROL_VALUE         1033
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

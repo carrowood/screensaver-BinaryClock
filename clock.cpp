@@ -5,7 +5,7 @@
 #define LEDCOLUMNS 6
 
 
-#define szAppName	"Binary Clock 0.3"
+#define szAppName	"Binary Clock 0.4"
 #define szAuthor	"Written by Chris Arrowood, © 2003"
 #define szPreview	"Binary Clock"
 
@@ -144,7 +144,7 @@ void Clock::Draw(HWND hWnd){
     // Erase the background.
     //
 
-    hbrBkGnd = CreateSolidBrush(RGB(0,0,0));
+    hbrBkGnd = CreateSolidBrush(ss->BackgroundColor);
     FillRect(hdcMem, &rc, hbrBkGnd);
     DeleteObject(hbrBkGnd);
 
@@ -160,18 +160,19 @@ void Clock::Draw(HWND hWnd){
 			Led *l = leds[i][j];
 			l->offsetX = posX;
 			l->offsetY = posY;
-			l->Draw(hdcMem);
+			l->Draw(hdcMem, ss->LEDOnColor, ss->LEDOffColor, ss->LEDRimColor);
 		}
 		if(ss->bShowCheat & !(isPreviewMode)){
 			Digit *digit = digits[i];
 			digit->offsetX = posX;
 			digit->offsetY = posY;
-			digit->Draw(hdcMem);
+			digit->Draw(hdcMem,ss->CheatColor);
 		}
 	}     
 
-	if(ss->bShowConfig){
-		SetBkColor(hdcMem, RGB(0, 0, 0));
+	if(ss->bShowInfo){
+		SetBkMode(hDC,TRANSPARENT);
+		SetBkColor(hdcMem, ss->BackgroundColor);
 		SetTextColor(hdcMem, RGB(120, 120, 120));
 		TextOut(hdcMem, 0, GetSystemMetrics(SM_CYSCREEN) - 40, szAppName, strlen(szAppName));
 		TextOut(hdcMem, 0, GetSystemMetrics(SM_CYSCREEN) - 25, szAuthor, strlen(szAuthor));
@@ -209,7 +210,8 @@ void Clock::DrawFrame(HDC hDC){
 	rc.top = posY;
 	rc.right = posX + frameLength;
 	rc.bottom = posY + frameHeight;
-	hbr = CreateSolidBrush(RGB(185,185,185));
+	//hbr = CreateSolidBrush(RGB(185,185,185));
+	hbr = CreateSolidBrush(ss->FrameColor);
 	FillRect(hDC, &rc, hbr);
 	DeleteObject(hbr);
 

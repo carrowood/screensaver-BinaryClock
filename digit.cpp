@@ -20,10 +20,10 @@ Digit::Digit(int x, int y) {
 	value = 0;
 }
 
-void Digit::Draw(HDC &hDC){
+void Digit::Draw(HDC &hDC, COLORREF color){
 
 	//SetBkColor(hDC, RGB(0, 0, 0));
-	SetTextColor(hDC, RGB(50, 255, 50));
+	SetTextColor(hDC, color);
 	SetBkMode(hDC,TRANSPARENT);
 
     char c[1];

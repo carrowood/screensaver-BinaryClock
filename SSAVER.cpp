@@ -51,6 +51,8 @@ BOOL WINAPI RegisterDialogClasses(HANDLE hInst)
 	return TRUE;
 }
 
+
+
 /*
  * ScreenSaverConfigureDialog -- Process the screen saver configuration
  *                               messages for the config dialog
@@ -63,6 +65,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
     {
 
 		case WM_INITDIALOG :
+
 			InitSS();
 
 			//how many positions (counting from 0)
@@ -71,9 +74,8 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 			SendDlgItemMessage(hWnd, IDC_SPEED, TBM_SETPOS,(WPARAM) TRUE, (LPARAM) ss->iSpeed);
 
 			CheckDlgButton ( hWnd, IDC_SHOWCHEAT, ss->bShowCheat ? BST_CHECKED : BST_UNCHECKED );
-			CheckDlgButton ( hWnd, IDC_SHOWINFO, ss->bShowConfig ? BST_CHECKED : BST_UNCHECKED );	
+			CheckDlgButton ( hWnd, IDC_SHOWINFO, ss->bShowInfo ? BST_CHECKED : BST_UNCHECKED );	
 			CheckDlgButton ( hWnd, IDC_SHOWFRAME, ss->bShowFrame ? BST_CHECKED : BST_UNCHECKED );
-
 
 			return FALSE;
         case WM_COMMAND:
@@ -81,13 +83,35 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
             {
                 case IDOK:  // Save and exit the dialog
 					ss->iSpeed = SendDlgItemMessage ( hWnd, IDC_SPEED, TBM_GETPOS, 0, 0 );
-					ss->bShowConfig = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWINFO ));
+					ss->bShowInfo = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWINFO ));
 					ss->bShowCheat = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWCHEAT ));
 					ss->bShowFrame = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWFRAME ));
 					ss->WriteConfigRegistry(REGSTR_PATH_CONFIG);
 				case IDCANCEL:  // Exit the dialog
                 //case IDC_EXIT:
 					EndDialog(hWnd, 42);
+					break;
+				case IDC_FRAMECOLOR:
+					ss->FrameColor = GetColor(hWnd, ss->FrameColor);
+					break;
+				case IDC_LEDONCOLOR:
+					ss->LEDOnColor = GetColor(hWnd, ss->LEDOnColor);
+					break;
+				case IDC_LEDOFFCOLOR:
+					ss->LEDOffColor = GetColor(hWnd, ss->LEDOffColor);
+					break;
+				case IDC_LEDRIMCOLOR:
+					ss->LEDRimColor = GetColor(hWnd, ss->LEDRimColor);
+					break;
+				case IDC_BACKCOLOR:
+					ss->BackgroundColor = GetColor(hWnd, ss->BackgroundColor);
+					break;
+				case IDC_CHEATCOLOR:
+					ss->CheatColor = GetColor(hWnd, ss->CheatColor);
+					break;
+				case IDC_BTN_DEFAULT:
+					ss->SetDefaults();
+					SendMessage(hWnd,WM_INITDIALOG,0,0);
 					break;
             }
         break;
@@ -145,4 +169,35 @@ void InitSS(){
 	if(clock==NULL){
 		clock = new Clock(fChildPreview==1, *ss);
 	}
+}
+
+
+/****************************************************************************
+
+    FUNCTION: GetColor(HWND hWnd, COLORREF rgbCurrent)
+
+    PURPOSE:  Displays a color dialog and returns the users selected color
+
+****************************************************************************/
+COLORREF  GetColor(HWND hWnd, COLORREF rgbCurrent){
+
+	CHOOSECOLOR cc;                 // common dialog box structure 
+	static COLORREF acrCustClr[16]; // array of custom colors 
+
+	// Initialize CHOOSECOLOR 
+	ZeroMemory(&cc, sizeof(CHOOSECOLOR));
+	cc.lStructSize = sizeof(CHOOSECOLOR);
+	cc.hwndOwner = hWnd;
+	cc.lpCustColors = (LPDWORD) acrCustClr;
+	cc.rgbResult = rgbCurrent;
+	cc.Flags = CC_FULLOPEN | CC_RGBINIT;
+
+
+	if (ChooseColor(&cc)==TRUE) {
+		return cc.rgbResult;
+	}else{
+		return rgbCurrent;
+	}
+
+
 }

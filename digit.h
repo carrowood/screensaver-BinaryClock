@@ -13,5 +13,5 @@ public:
 	int offsetX;
 	int offsetY;
 	char value;
-	void Draw(HDC &hDC);
+	void Draw(HDC &hDC, COLORREF color);
 };

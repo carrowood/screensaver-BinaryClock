@@ -11,7 +11,7 @@ public:
 	int posY;
 	int offsetX;
 	int offsetY;
-	void Draw(HDC &hDC);
+	void Draw(HDC &hDC, COLORREF &ledOnColor,COLORREF &ledOffColor, COLORREF &ledRimColor );
 	int totalDiameter;
 	int rimSize;
 };

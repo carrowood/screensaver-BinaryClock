@@ -12,12 +12,15 @@ Led::Led() {
 	totalDiameter = 30;
 }
 
-void Led::Draw(HDC &hDC){
+void Led::Draw(HDC &hDC, 
+			   COLORREF &ledOnColor,
+			   COLORREF &ledOffColor,
+			   COLORREF &ledRimColor ){
 
-	HBRUSH hbrDark;
-	HBRUSH hbrLight;
-	HBRUSH hbrBlack;
-	HBRUSH hbrMed;
+	HBRUSH hbrLEDOff;
+	HBRUSH hbrLEDOn;
+	HBRUSH hbrLEDOffRim;
+	HBRUSH hbrLEDOnRim;
 	HRGN hrgnOutter = CreateEllipticRgn(posX + offsetX, 
 		posY + offsetY, 
 		posX + offsetX + totalDiameter, 
@@ -28,25 +31,30 @@ void Led::Draw(HDC &hDC){
 		posX + offsetX + totalDiameter-rimSize, 
 		posY + offsetY + totalDiameter-rimSize);
 
-	hbrLight = CreateSolidBrush(RGB(9,235,247));
-	hbrMed = CreateSolidBrush(RGB(0,90,115));
-	hbrDark = CreateSolidBrush(RGB(0,30,35));
-	hbrBlack = CreateSolidBrush(RGB(0,0,0));
+	hbrLEDOn = CreateSolidBrush(ledOnColor);
+	hbrLEDOnRim = CreateSolidBrush(ledRimColor);
+	hbrLEDOff = CreateSolidBrush(ledOffColor);
+	hbrLEDOffRim = CreateSolidBrush(RGB(0,0,0));
+
+	//hbrLEDOn = CreateSolidBrush(RGB(9,235,247));
+	//hbrLEDOnRim = CreateSolidBrush(RGB(0,90,115));
+	//hbrLEDOff = CreateSolidBrush(RGB(0,30,35));
+	//hbrLEDOffRim = CreateSolidBrush(RGB(0,0,0));
 
 	if(isOn){
-		FillRgn(hDC,hrgnOutter, hbrMed);
-		FillRgn(hDC,hrgnInner, hbrLight);
+		FillRgn(hDC,hrgnOutter, hbrLEDOnRim);
+		FillRgn(hDC,hrgnInner, hbrLEDOn);
 	}else{;
-		FillRgn(hDC,hrgnOutter, hbrBlack);
-		FillRgn(hDC,hrgnInner, hbrDark);
+		FillRgn(hDC,hrgnOutter, hbrLEDOffRim);
+		FillRgn(hDC,hrgnInner, hbrLEDOff);
 	}
 
 
 	DeleteObject(hrgnInner);
-	DeleteObject(hbrDark);
+	DeleteObject(hbrLEDOff);
 	DeleteObject(hrgnOutter);
-	DeleteObject(hbrLight);
-	DeleteObject(hbrBlack);
-	DeleteObject(hbrMed);
+	DeleteObject(hbrLEDOn);
+	DeleteObject(hbrLEDOffRim);
+	DeleteObject(hbrLEDOnRim);
 
 }
