@@ -71,7 +71,7 @@ void Clock::Draw(HWND hWnd, bool showDigitalTime){
 	Erase(hDC);
 	UpdateTime();
 	UpdatePosition(hWnd);
-	DrawFrame(hDC);
+	//DrawFrame(hDC);
 
 	for(int i=0; i<6; i++){
 		for(int j=0; j<4; j++){

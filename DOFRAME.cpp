@@ -6,7 +6,7 @@
 
 
 
-#define szAppName	"Binary Clock 0.1"
+#define szAppName	"Binary Clock 0.2"
 #define szAuthor	"Written by Chris Arrowood, © 2003"
 #define szPreview	"Binary Clock"
 
