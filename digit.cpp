@@ -22,8 +22,9 @@ Digit::Digit(int x, int y) {
 
 void Digit::Draw(HDC &hDC){
 
-	SetBkColor(hDC, RGB(0, 0, 0));
+	//SetBkColor(hDC, RGB(0, 0, 0));
 	SetTextColor(hDC, RGB(50, 255, 50));
+	SetBkMode(hDC,TRANSPARENT);
 
     char c[1];
 	itoa(value,c,10);

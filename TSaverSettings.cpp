@@ -21,16 +21,17 @@ void TSaverSettings::ReadConfigRegistry(char szRegPath[]){
 	if (res!=ERROR_SUCCESS) return;
 	valsize=sizeof(val); 
 
+	res=RegQueryValueEx(skey,"Cheat",0,&valtype,(LPBYTE)&val,&valsize);   
+	if (res==ERROR_SUCCESS) bShowCheat=(val==1);
+
 	res=RegQueryValueEx(skey,"Show Info",0,&valtype,(LPBYTE)&val,&valsize);   
 	if (res==ERROR_SUCCESS) bShowConfig=(val==1);
 	
 	res=RegQueryValueEx(skey,"Speed",0,&valtype,(LPBYTE)&val,&valsize);   
 	if (res==ERROR_SUCCESS) iSpeed=val;
+
 	RegCloseKey(skey);
 
-	res=RegQueryValueEx(skey,"Cheat",0,&valtype,(LPBYTE)&val,&valsize);   
-	if (res==ERROR_SUCCESS) bShowCheat=(val==1);
-	RegCloseKey(skey);
 }  
 
 void TSaverSettings::WriteConfigRegistry(char szRegPath[]){ 

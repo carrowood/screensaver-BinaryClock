@@ -26,7 +26,7 @@ void DrawFrame(HWND hWnd, TSaverSettings &ss, Clock &clock)
 	}
 
 	//update pos
-	clock.Draw(hWnd, ss.bShowCheat);
+	clock.Draw(hWnd);
 	
 	DeleteDC(hDC);
 

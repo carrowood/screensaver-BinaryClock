@@ -1,6 +1,10 @@
+#include <windows.h>
+
+#include "TSaverSettings.h"
 #include "led.h"
 #include "digit.h"
-#include <windows.h>
+
+
 
 class Clock{
 	Led *leds[6][4];
@@ -14,9 +18,13 @@ class Clock{
 	int deltaValue;
 	int deltaX;
 	int deltaY;
+	int frameLength;
+	int frameHeight;
+	bool isPreviewMode;
+	TSaverSettings *ss;
 
 public:	
-	Clock();
+	Clock(bool isPreviewModeArg, TSaverSettings &ssArg);
 	/*
 	http://inspira.by.ru/ironwork/msvcppsix.html
 
@@ -33,7 +41,7 @@ public:
 	*/
 	int posX;
 	int posY;
-	void Draw(HWND hWnd, bool showDigitalTime);
-	int SetRefreshFrequency(int iSpeedValue, bool fChildPreview);
+	void Draw(HWND hWnd);
+	int SetRefreshFrequency();
 
 };

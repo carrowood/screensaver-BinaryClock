@@ -3,8 +3,8 @@
 #define MASK 0x01
 #define HORIZSPACE 56
 #define VERTSPACE 50
-#define FRAMELENGTH 330
-#define FRAMEHEIGHT 250
+#define LEDROWS 4
+#define LEDCOLUMNS 6
 
 /****************************************************************************
 
@@ -14,17 +14,25 @@
 
 ****************************************************************************/
 
-Clock::Clock(){
+Clock::Clock(bool isPreviewModeArg, TSaverSettings &ssArg){
 
 	posX =0;
 	posY=0;
 	deltaValue=1;
 	deltaX=deltaValue;
 	deltaY=deltaValue;
+	isPreviewMode = isPreviewModeArg;
+	ss = &ssArg;
+	frameLength = LEDCOLUMNS * HORIZSPACE;
+	if(ss->bShowCheat){
+		frameHeight = (LEDROWS + 1) * VERTSPACE;
+	}else{
+		frameHeight = LEDROWS * VERTSPACE;
+	}
 
-	for(int i=0; i<6; i++){
+	for(int i=0; i<LEDCOLUMNS; i++){
 
-		for(int j=0; j<4; j++){
+		for(int j=0; j<LEDROWS; j++){
 			Led *l = new Led((i*HORIZSPACE) + 13, 
 				(j*VERTSPACE) + 10);
 			leds[i][j]  = l;
@@ -35,7 +43,7 @@ Clock::Clock(){
 		//int digitPosX = l->posX + (ledWidth / 2);
 		//int digitPosY = l->posY + (ledWidth / 2);
 		int digitPosX = l->posX + 11;
-		int digitPosY = (4*VERTSPACE) + 13;
+		int digitPosY = (LEDROWS*VERTSPACE) + 13;
 		Digit *digit = new Digit(digitPosX,digitPosY);
 		digits[i]  = digit;
 	}
@@ -51,36 +59,36 @@ void Clock::UpdatePosition(HWND hwnd) {
 	if (posX < 0) {
 		posX = 0;
 		deltaX = deltaValue;
-	} else if (posX + FRAMELENGTH > rc.right) {
-		posX = rc.right - FRAMELENGTH;
+	} else if (posX + frameLength > rc.right) {
+		posX = rc.right - frameLength;
 		deltaX = -deltaValue;
 	}
 
 	if (posY < 0) {
 		posY = 0;
 		deltaY = deltaValue;
-	} else if (posY + FRAMEHEIGHT > rc.bottom) {
-		posY = rc.bottom - FRAMEHEIGHT;
+	} else if (posY + frameHeight > rc.bottom) {
+		posY = rc.bottom - frameHeight;
 		deltaY = -deltaValue;
 	}
 }
 
-void Clock::Draw(HWND hWnd, bool showDigitalTime){
+void Clock::Draw(HWND hWnd){
 	HDC hDC = GetDC(hWnd); // Get the DC for the window
 
 	Erase(hDC);
 	UpdateTime();
 	UpdatePosition(hWnd);
-	//DrawFrame(hDC);
+	DrawFrame(hDC);
 
-	for(int i=0; i<6; i++){
-		for(int j=0; j<4; j++){
+	for(int i=0; i<LEDCOLUMNS; i++){
+		for(int j=0; j<LEDROWS; j++){
 			Led *l = leds[i][j];
 			l->offsetX = posX;
 			l->offsetY = posY;
 			l->Draw(hDC);
 		}
-		if(showDigitalTime){
+		if(ss->bShowCheat){
 			Digit *digit = digits[i];
 			digit->offsetX = posX;
 			digit->offsetY = posY;
@@ -96,9 +104,9 @@ void Clock::DrawFrame(HDC hDC){
 	RECT rc;
 	rc.left = posX;
 	rc.top = posY;
-	rc.right = posX + FRAMELENGTH;
-	rc.bottom = posY + FRAMEHEIGHT;
-	FillRect(hDC, &rc, (HBRUSH)GetStockObject(GRAY_BRUSH));
+	rc.right = posX + frameLength;
+	rc.bottom = posY + frameHeight;
+	FillRect(hDC, &rc, CreateSolidBrush(RGB(15,15,15)));
 
 }
 
@@ -107,8 +115,8 @@ void Clock::Erase(HDC hDC){
 	RECT rc;
 	rc.left = posX;
 	rc.top = posY;
-	rc.right = posX + FRAMELENGTH;
-	rc.bottom = posY + FRAMEHEIGHT;
+	rc.right = posX + frameLength;
+	rc.bottom = posY + frameHeight;
 	FillRect(hDC, &rc, (HBRUSH)GetStockObject(BLACK_BRUSH)); 
 }
 
@@ -116,7 +124,7 @@ void Clock::UpdateTime(){
 	SYSTEMTIME st;
 
     GetLocalTime(&st);       // gets current time
-	for(int i=0; i<6; i++){
+	for(int i=0; i<LEDCOLUMNS; i++){
 		int value = GetDigitValue(st,i);
 		UpdateDigitValue(i,value);
 
@@ -127,8 +135,8 @@ void Clock::UpdateTime(){
 
 void Clock::UpdateDigitValue(int digit, int value){
 
-	for(int j=0; j<4; j++){
-		int y = ((j-3)*-1);
+	for(int j=0; j<LEDROWS; j++){
+		int y = ((j-(LEDROWS-1))*-1);
 		Led *l = leds[digit][y];
 		if ((value >> j) & MASK) {
 			l->isOn = true;
@@ -192,12 +200,12 @@ int Clock::GetDigitValue(SYSTEMTIME &st, int digitPosition){
 }
 
 //sets the timer value
-int Clock::SetRefreshFrequency(int iSpeedValue, bool fChildPreview){
+int Clock::SetRefreshFrequency(){
 	int milliSecs;
-	int iSpeed = (((iSpeedValue+1)-6)) * (-30);
+	int iSpeed = (((ss->iSpeed+1)-5)) * (-5);
 	milliSecs = iSpeed * 10;
 
-	if (fChildPreview){
+	if (isPreviewMode){
 		milliSecs = milliSecs/2;
 	}
 
