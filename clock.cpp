@@ -53,15 +53,15 @@ Clock::Clock(bool isPreviewModeArg, TSaverSettings &ssArg){
 				l->totalDiameter=8;
 				l->rimSize=2;	
 			}
-			l->posX = (i*horizSpace) + (l->totalDiameter / 2);
-			l->posY = (j*vertSpace) + (l->totalDiameter / 2);
+			l->posX = (i*horizSpace) + ((horizSpace/2)-(l->totalDiameter/2));
+			l->posY = (j*vertSpace)  + ((vertSpace/2)-(l->totalDiameter/2));
 			leds[i][j]  = l;
 		}
 
 		Led *l = leds[i][3];
 
-		int digitPosX = l->posX + (l->totalDiameter / 2) -3;
-		int digitPosY = l->posY + vertSpace;
+		int digitPosX = (i*horizSpace) + ((horizSpace/2)-4);
+		int digitPosY = (4*vertSpace) + ((vertSpace/2)-(l->totalDiameter/2));;
 		Digit *digit = new Digit(digitPosX,digitPosY);
 		digits[i]  = digit;
 	}
@@ -101,7 +101,7 @@ void Clock::Draw(HWND hWnd){
 	RECT rc;
     HDC hdcMem;
     HBITMAP hbmMem;
-	//HBITMAP hbmOld;
+	HBITMAP hbmOld;
     HBRUSH hbrBkGnd;
 
 
@@ -137,8 +137,8 @@ void Clock::Draw(HWND hWnd){
     // Select the bitmap into the off-screen DC.
     //
 
-    //hbmOld = SelectObject(hdcMem, hbmMem);
-	SelectObject(hdcMem, hbmMem);
+    hbmOld = (HBITMAP) SelectObject(hdcMem, hbmMem);
+	//SelectObject(hdcMem, hbmMem);
 
     //
     // Erase the background.
@@ -194,7 +194,7 @@ void Clock::Draw(HWND hWnd){
     // Done with off-screen bitmap and DC.
     //
 
-    //SelectObject(hdcMem, hbmOld);
+    SelectObject(hdcMem, hbmOld);
     DeleteObject(hbmMem);
     DeleteDC(hdcMem);
 
