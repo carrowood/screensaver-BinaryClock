@@ -7,8 +7,10 @@
 //  Led Class
 //////////////////////////////////////////////////////
 Led::Led() {
-	posX = 0;
-	posY = 0;
+	posX = 0;	//position relative to top left of clock frame
+	posY = 0;	//position relative to top left of clock frame
+	offsetX = 0;
+	offsetY = 0;
 }
 
 Led::Led(int x, int y) {
@@ -17,14 +19,21 @@ Led::Led(int x, int y) {
 }
 
 void Led::Draw(HDC &hDC){
-	int rimSize = 4;
-	int totalSize = 30;
+	rimSize = 4;
+	totalDiameter = 30;
 
 	HBRUSH hbrDark;
 	HBRUSH hbrLight;
 	HBRUSH hbrBlack;
-	HRGN hrgnOutter = CreateEllipticRgn(posX, posY, posX + totalSize, posY + totalSize);
-	HRGN hrgnInner = CreateEllipticRgn(posX+rimSize, posY+rimSize, posX + totalSize-rimSize, posY + totalSize-rimSize);
+	HRGN hrgnOutter = CreateEllipticRgn(posX + offsetX, 
+		posY + offsetY, 
+		posX + offsetX + totalDiameter, 
+		posY + offsetY + totalDiameter);
+
+	HRGN hrgnInner = CreateEllipticRgn(posX + offsetX +rimSize, 
+		posY + offsetY + rimSize, 
+		posX + offsetX + totalDiameter-rimSize, 
+		posY + offsetY + totalDiameter-rimSize);
 
 	hbrLight = CreateSolidBrush(RGB(9,235,247));
 	hbrDark = CreateSolidBrush(RGB(0,90,115));
@@ -48,7 +57,10 @@ void Led::Draw(HDC &hDC){
 
 void Led::Erase (HDC &hDC){
 	HBRUSH hbr;
-	HRGN hrgn = CreateEllipticRgn(posX, posY, posX + 25, posY + 25);
+	HRGN hrgn = CreateEllipticRgn(posX + offsetX, 
+		posY + offsetY, 
+		posX + offsetX + 25, 
+		posY + offsetY + 25);
 
 	hbr = CreateSolidBrush(RGB(00,00,00));
 
@@ -61,4 +73,8 @@ void Led::Erase (HDC &hDC){
 	DeleteObject(hrgn);
 	DeleteObject(hbr);
 
+}
+
+int Led::Width(){
+	return totalDiameter;
 }

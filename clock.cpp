@@ -1,8 +1,10 @@
 #include "clock.h"
 
 #define MASK 0x01
-#define HORIZSPACE 55
+#define HORIZSPACE 56
 #define VERTSPACE 50
+#define FRAMELENGTH 330
+#define FRAMEHEIGHT 250
 
 /****************************************************************************
 
@@ -14,29 +16,74 @@
 
 Clock::Clock(){
 
+	posX =0;
+	posY=0;
+	deltaValue=1;
+	deltaX=deltaValue;
+	deltaY=deltaValue;
+
 	for(int i=0; i<6; i++){
+
 		for(int j=0; j<4; j++){
-			Led *l = new Led(i*HORIZSPACE, j*VERTSPACE);
+			Led *l = new Led((i*HORIZSPACE) + 13, 
+				(j*VERTSPACE) + 10);
 			leds[i][j]  = l;
 		}
-		Digit *digit = new Digit(i * HORIZSPACE,VERTSPACE * 4);
+
+		Led *l = leds[i][3];
+		//int ledWidth = l->Width;
+		//int digitPosX = l->posX + (ledWidth / 2);
+		//int digitPosY = l->posY + (ledWidth / 2);
+		int digitPosX = l->posX + 11;
+		int digitPosY = (4*VERTSPACE) + 13;
+		Digit *digit = new Digit(digitPosX,digitPosY);
 		digits[i]  = digit;
+	}
+}
+
+void Clock::UpdatePosition(HWND hwnd) {
+	RECT rc;
+	GetClientRect(hwnd, &rc);
+
+	posX += deltaX;
+	posY += deltaY;
+
+	if (posX < 0) {
+		posX = 0;
+		deltaX = deltaValue;
+	} else if (posX + FRAMELENGTH > rc.right) {
+		posX = rc.right - FRAMELENGTH;
+		deltaX = -deltaValue;
+	}
+
+	if (posY < 0) {
+		posY = 0;
+		deltaY = deltaValue;
+	} else if (posY + FRAMEHEIGHT > rc.bottom) {
+		posY = rc.bottom - FRAMEHEIGHT;
+		deltaY = -deltaValue;
 	}
 }
 
 void Clock::Draw(HWND hWnd, bool showDigitalTime){
 	HDC hDC = GetDC(hWnd); // Get the DC for the window
 
-	//Erase(hDC);
+	Erase(hDC);
 	UpdateTime();
+	UpdatePosition(hWnd);
+	DrawFrame(hDC);
 
 	for(int i=0; i<6; i++){
 		for(int j=0; j<4; j++){
 			Led *l = leds[i][j];
+			l->offsetX = posX;
+			l->offsetY = posY;
 			l->Draw(hDC);
 		}
 		if(showDigitalTime){
 			Digit *digit = digits[i];
+			digit->offsetX = posX;
+			digit->offsetY = posY;
 			digit->Draw(hDC);
 		}
 	}     
@@ -45,15 +92,24 @@ void Clock::Draw(HWND hWnd, bool showDigitalTime){
 
 }
 
+void Clock::DrawFrame(HDC hDC){
+	RECT rc;
+	rc.left = posX;
+	rc.top = posY;
+	rc.right = posX + FRAMELENGTH;
+	rc.bottom = posY + FRAMEHEIGHT;
+	FillRect(hDC, &rc, (HBRUSH)GetStockObject(GRAY_BRUSH));
+
+}
+
+
 void Clock::Erase(HDC hDC){
-	for(int i=0; i<6; i++){
-		for(int j=0; j<4; j++){
-			Led *l = leds[i][j];
-			l->Erase(hDC);
-		}
-		//Digit *digit = digits[i];
-		//digit->Draw(hDC);
-	}  
+	RECT rc;
+	rc.left = posX;
+	rc.top = posY;
+	rc.right = posX + FRAMELENGTH;
+	rc.bottom = posY + FRAMEHEIGHT;
+	FillRect(hDC, &rc, (HBRUSH)GetStockObject(BLACK_BRUSH)); 
 }
 
 void Clock::UpdateTime(){
@@ -62,14 +118,14 @@ void Clock::UpdateTime(){
     GetLocalTime(&st);       // gets current time
 	for(int i=0; i<6; i++){
 		int value = GetDigitValue(st,i);
-		UpdateDigit(i,value);
+		UpdateDigitValue(i,value);
 
 		Digit *digit = digits[i];
 		digit->value = (char) value;
 	}     
 }
 
-void Clock::UpdateDigit(int digit, int value){
+void Clock::UpdateDigitValue(int digit, int value){
 
 	for(int j=0; j<4; j++){
 		int y = ((j-3)*-1);
@@ -135,6 +191,18 @@ int Clock::GetDigitValue(SYSTEMTIME &st, int digitPosition){
 	}
 }
 
+//sets the timer value
+int Clock::SetRefreshFrequency(int iSpeedValue, bool fChildPreview){
+	int milliSecs;
+	int iSpeed = (((iSpeedValue+1)-6)) * (-30);
+	milliSecs = iSpeed * 10;
+
+	if (fChildPreview){
+		milliSecs = milliSecs/2;
+	}
+
+	return milliSecs;
+}
 
 /*
 void Clock::EraseScreen(HWND hWnd){

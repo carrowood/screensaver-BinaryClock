@@ -21,6 +21,19 @@
 
 #define REGSTR_PATH_CONFIG  ("Software\\GPL\\BeforeDark\\Binary Clock Saver")
 
+/* The following globals are defined in scrnsave.lib 
+extern HINSTANCE hMainInstance;
+extern HWND   hMainWindow;
+extern BOOL   fChildPreview;
+extern TCHAR  szName[TITLEBARNAMELEN];
+extern TCHAR  szAppName[APPNAMEBUFFERLEN];
+extern TCHAR  szIniFile[MAXFILELEN];
+extern TCHAR  szScreenSaver[22];
+extern TCHAR  szHelpFile[MAXFILELEN];
+extern TCHAR  szNoHelpMemory[BUFFLEN];
+extern UINT   MyHelpMessage;
+*/
+
 
 UINT wTimer = 0;    // Timer id
 HWND hwndSpeed = 0;
@@ -56,8 +69,8 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 			//Sets the initial position
 			SendDlgItemMessage(hWnd, IDC_SPEED, TBM_SETPOS,(WPARAM) TRUE, (LPARAM) ss->iSpeed);
 
-			CheckDlgButton ( hWnd, IDC_SHOWINFO, ss->bShowConfig ? BST_CHECKED : BST_UNCHECKED );
 			CheckDlgButton ( hWnd, IDC_SHOWCHEAT, ss->bShowCheat ? BST_CHECKED : BST_UNCHECKED );
+			CheckDlgButton ( hWnd, IDC_SHOWINFO, ss->bShowConfig ? BST_CHECKED : BST_UNCHECKED );			
 
 			return FALSE;
         case WM_COMMAND:
@@ -109,7 +122,8 @@ LRESULT CALLBACK ScreenSaverProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
         srand(GetTickCount());
 		
 		// Tell windows to send us timer messages at 50ms intervals
-        wTimer = SetTimer(hWnd, 0, 0, NULL);  
+        //wTimer = SetTimer(hWnd, 0, 0, NULL);  
+		wTimer = SetTimer(hWnd, 0, clock->SetRefreshFrequency(ss->iSpeed, fChildPreview==1), NULL);
 		break;       
 
     case WM_DESTROY:            /* message: window being destroyed */

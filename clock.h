@@ -6,9 +6,14 @@ class Clock{
 	Led *leds[6][4];
 	Digit *digits[6];
 	void UpdateTime();
-	void UpdateDigit(int digit, int value);
+	void UpdateDigitValue(int digit, int value);
 	int GetDigitValue(SYSTEMTIME &st, int digit);
+	void UpdatePosition(HWND hwnd);
 	void Erase(HDC hDC);
+	void DrawFrame(HDC hDC);
+	int deltaValue;
+	int deltaX;
+	int deltaY;
 
 public:	
 	Clock();
@@ -26,7 +31,9 @@ public:
 	error C2252: 'horizSpace' : pure specifier can only be specified for functions
 	error C2252: 'verticalSpace' : pure specifier can only be specified for functions
 	*/
-
+	int posX;
+	int posY;
 	void Draw(HWND hWnd, bool showDigitalTime);
+	int SetRefreshFrequency(int iSpeedValue, bool fChildPreview);
 
 };

@@ -7,8 +7,10 @@
 //  Digit Class
 //////////////////////////////////////////////////////
 Digit::Digit() {
-	posX = 0;
-	posY = 0;
+	posX = 0;	//position relative to top left of clock frame
+	posY = 0;	//position relative to top left of clock frame
+	offsetX = 0;
+	offsetY = 0;
 	value = 0;
 }
 
@@ -25,6 +27,6 @@ void Digit::Draw(HDC &hDC){
 
     char c[1];
 	itoa(value,c,10);
-	TextOut(hDC, posX, posY, c, strlen(c));
+	TextOut(hDC, posX + offsetX, posY + offsetY, c, strlen(c));
 
 }

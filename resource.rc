@@ -125,12 +125,12 @@ BEGIN
         BEGIN
             VALUE "Comments", "\0"
             VALUE "CompanyName", "open source\0"
-            VALUE "FileDescription", "Before Dark Bouncy screen saver\0"
+            VALUE "FileDescription", "Before Dark Binary Clock screen saver\0"
             VALUE "FileVersion", "1, 0, 0, 1\0"
-            VALUE "InternalName", "Bouncy Screensaver\0"
+            VALUE "InternalName", "Binary Clock Screensaver\0"
             VALUE "LegalCopyright", "Copyright © 2003\0"
             VALUE "LegalTrademarks", "\0"
-            VALUE "OriginalFilename", "BouncySS.scr\0"
+            VALUE "OriginalFilename", "BinaryClock.scr\0"
             VALUE "PrivateBuild", "\0"
             VALUE "ProductName", "Before Dark\0"
             VALUE "ProductVersion", "1, 0, 0, 1\0"
@@ -153,7 +153,7 @@ END
 
 STRINGTABLE DISCARDABLE 
 BEGIN
-    1                       "Bouncy screen saver"
+    1                       "Binary Clock screen saver"
 END
 
 #endif    // English (U.S.) resources
