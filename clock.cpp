@@ -209,7 +209,7 @@ void Clock::DrawFrame(HDC hDC){
 	rc.top = posY;
 	rc.right = posX + frameLength;
 	rc.bottom = posY + frameHeight;
-	hbr = CreateSolidBrush(RGB(15,15,15));
+	hbr = CreateSolidBrush(RGB(185,185,185));
 	FillRect(hDC, &rc, hbr);
 	DeleteObject(hbr);
 
