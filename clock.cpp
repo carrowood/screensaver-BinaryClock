@@ -197,20 +197,21 @@ void Clock::Draw(HWND hWnd){
     SelectObject(hdcMem, hbmOld);
     DeleteObject(hbmMem);
     DeleteDC(hdcMem);
-
-
-	//<my code>
 	DeleteDC(hDC);
-	//</my code>
+
 }
 
 void Clock::DrawFrame(HDC hDC){
 	RECT rc;
+	HBRUSH hbr;
+
 	rc.left = posX;
 	rc.top = posY;
 	rc.right = posX + frameLength;
 	rc.bottom = posY + frameHeight;
-	FillRect(hDC, &rc, CreateSolidBrush(RGB(15,15,15)));
+	hbr = CreateSolidBrush(RGB(15,15,15));
+	FillRect(hDC, &rc, hbr);
+	DeleteObject(hbr);
 
 }
 
