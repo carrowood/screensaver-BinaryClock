@@ -15,7 +15,7 @@
 TSaverSettings::TSaverSettings() {}
 
 void TSaverSettings::ReadConfigRegistry(char szRegPath[]){ 
-	//bShowConfig=TRUE;
+
 	LONG res; HKEY skey; DWORD valtype, valsize, val;
 	res=RegOpenKeyEx(HKEY_CURRENT_USER,szRegPath,0,KEY_ALL_ACCESS,&skey);
 	if (res!=ERROR_SUCCESS) return;
@@ -26,6 +26,9 @@ void TSaverSettings::ReadConfigRegistry(char szRegPath[]){
 
 	res=RegQueryValueEx(skey,"Show Info",0,&valtype,(LPBYTE)&val,&valsize);   
 	if (res==ERROR_SUCCESS) bShowConfig=(val==1);
+
+	res=RegQueryValueEx(skey,"Frame",0,&valtype,(LPBYTE)&val,&valsize);   
+	if (res==ERROR_SUCCESS) bShowFrame=(val==1);
 	
 	res=RegQueryValueEx(skey,"Speed",0,&valtype,(LPBYTE)&val,&valsize);   
 	if (res==ERROR_SUCCESS) iSpeed=val;
@@ -42,6 +45,7 @@ void TSaverSettings::WriteConfigRegistry(char szRegPath[]){
 	val=bShowConfig; RegSetValueEx(skey,"Show Info",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));
 	val=iSpeed; RegSetValueEx(skey,"Speed",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));
 	val=bShowCheat; RegSetValueEx(skey,"Cheat",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));
+	val=bShowFrame; RegSetValueEx(skey,"Frame",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));
 
 	RegCloseKey(skey);
 }

@@ -6,6 +6,12 @@
 #define LEDROWS 4
 #define LEDCOLUMNS 6
 
+
+#define szAppName	"Binary Clock 0.3"
+#define szAuthor	"Written by Chris Arrowood, © 2003"
+#define szPreview	"Binary Clock"
+
+
 /****************************************************************************
 
     CLASS: Clock
@@ -49,6 +55,7 @@ Clock::Clock(bool isPreviewModeArg, TSaverSettings &ssArg){
 	}
 }
 
+
 void Clock::UpdatePosition(HWND hwnd) {
 	RECT rc;
 	GetClientRect(hwnd, &rc);
@@ -73,31 +80,116 @@ void Clock::UpdatePosition(HWND hwnd) {
 	}
 }
 
+//////////////////////////////////////////////
+// The code below that is not wrapped in <mycode> tags
+// comes from the following website to reduce flicker
+// http://msdn.microsoft.com/library/default.asp?url=/library/en-us/dngdi/html/msdn_flicker.asp
+//////////////////////////////////////////////
 void Clock::Draw(HWND hWnd){
+	RECT rc;
+    HDC hdcMem;
+    HBITMAP hbmMem;
+	//HBITMAP hbmOld;
+    HBRUSH hbrBkGnd;
+
+
 	HDC hDC = GetDC(hWnd); // Get the DC for the window
 
-	Erase(hDC);
+	//Erase(hDC);
 	UpdateTime();
 	UpdatePosition(hWnd);
-	DrawFrame(hDC);
+
+
+
+    //
+    // Get the size of the client rectangle.
+    //
+
+    GetClientRect(hWnd, &rc);
+
+    //
+    // Create a compatible DC.
+    //
+
+    hdcMem = CreateCompatibleDC(hDC);
+
+    //
+    // Create a bitmap big enough for our client rectangle.
+    //
+
+    hbmMem = CreateCompatibleBitmap(hDC,
+                                    rc.right-rc.left,
+                                    rc.bottom-rc.top);
+
+    //
+    // Select the bitmap into the off-screen DC.
+    //
+
+    //hbmOld = SelectObject(hdcMem, hbmMem);
+	SelectObject(hdcMem, hbmMem);
+
+    //
+    // Erase the background.
+    //
+
+    hbrBkGnd = CreateSolidBrush(RGB(0,0,0));
+    FillRect(hdcMem, &rc, hbrBkGnd);
+    DeleteObject(hbrBkGnd);
+
+
+///////////  <my code>
+
+	if(ss->bShowFrame){
+		DrawFrame(hdcMem);
+	}
 
 	for(int i=0; i<LEDCOLUMNS; i++){
 		for(int j=0; j<LEDROWS; j++){
 			Led *l = leds[i][j];
 			l->offsetX = posX;
 			l->offsetY = posY;
-			l->Draw(hDC);
+			l->Draw(hdcMem);
 		}
 		if(ss->bShowCheat){
 			Digit *digit = digits[i];
 			digit->offsetX = posX;
 			digit->offsetY = posY;
-			digit->Draw(hDC);
+			digit->Draw(hdcMem);
 		}
 	}     
-    
-	DeleteDC(hDC);
 
+	if(ss->bShowConfig){
+		SetBkColor(hdcMem, RGB(0, 0, 0));
+		SetTextColor(hdcMem, RGB(120, 120, 120));
+		TextOut(hdcMem, 0, GetSystemMetrics(SM_CYSCREEN) - 40, szAppName, strlen(szAppName));
+		TextOut(hdcMem, 0, GetSystemMetrics(SM_CYSCREEN) - 25, szAuthor, strlen(szAuthor));
+	}
+    
+///////////   </my code>
+
+	 //
+    // Blt the changes to the screen DC.
+    //
+
+    BitBlt(hDC,
+           rc.left, rc.top,
+           rc.right-rc.left, rc.bottom-rc.top,
+           hdcMem,
+           0, 0,
+           SRCCOPY);
+
+    //
+    // Done with off-screen bitmap and DC.
+    //
+
+    //SelectObject(hdcMem, hbmOld);
+    DeleteObject(hbmMem);
+    DeleteDC(hdcMem);
+
+
+	//<my code>
+	DeleteDC(hDC);
+	//</my code>
 }
 
 void Clock::DrawFrame(HDC hDC){

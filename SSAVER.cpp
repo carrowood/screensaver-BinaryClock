@@ -72,6 +72,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 
 			CheckDlgButton ( hWnd, IDC_SHOWCHEAT, ss->bShowCheat ? BST_CHECKED : BST_UNCHECKED );
 			CheckDlgButton ( hWnd, IDC_SHOWINFO, ss->bShowConfig ? BST_CHECKED : BST_UNCHECKED );	
+			CheckDlgButton ( hWnd, IDC_SHOWFRAME, ss->bShowFrame ? BST_CHECKED : BST_UNCHECKED );
 
 
 			return FALSE;
@@ -82,6 +83,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 					ss->iSpeed = SendDlgItemMessage ( hWnd, IDC_SPEED, TBM_GETPOS, 0, 0 );
 					ss->bShowConfig = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWINFO ));
 					ss->bShowCheat = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWCHEAT ));
+					ss->bShowFrame = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWFRAME ));
 					ss->WriteConfigRegistry(REGSTR_PATH_CONFIG);
 				case IDCANCEL:  // Exit the dialog
                 //case IDC_EXIT:

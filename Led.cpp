@@ -25,6 +25,7 @@ void Led::Draw(HDC &hDC){
 	HBRUSH hbrDark;
 	HBRUSH hbrLight;
 	HBRUSH hbrBlack;
+	HBRUSH hbrMed;
 	HRGN hrgnOutter = CreateEllipticRgn(posX + offsetX, 
 		posY + offsetY, 
 		posX + offsetX + totalDiameter, 
@@ -36,14 +37,16 @@ void Led::Draw(HDC &hDC){
 		posY + offsetY + totalDiameter-rimSize);
 
 	hbrLight = CreateSolidBrush(RGB(9,235,247));
-	hbrDark = CreateSolidBrush(RGB(0,90,115));
-	hbrBlack = CreateSolidBrush(RGB(0,30,35));
+	hbrMed = CreateSolidBrush(RGB(0,90,115));
+	hbrDark = CreateSolidBrush(RGB(0,30,35));
+	hbrBlack = CreateSolidBrush(RGB(0,0,0));
 
 	if(isOn){
-		FillRgn(hDC,hrgnOutter, hbrDark);
+		FillRgn(hDC,hrgnOutter, hbrMed);
 		FillRgn(hDC,hrgnInner, hbrLight);
 	}else{;
 		FillRgn(hDC,hrgnOutter, hbrBlack);
+		FillRgn(hDC,hrgnInner, hbrDark);
 	}
 
 
@@ -52,6 +55,7 @@ void Led::Draw(HDC &hDC){
 	DeleteObject(hrgnOutter);
 	DeleteObject(hbrLight);
 	DeleteObject(hbrBlack);
+	DeleteObject(hbrMed);
 
 }
 
