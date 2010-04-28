@@ -27,7 +27,7 @@ void Digit::Draw(HDC &hDC, COLORREF color){
 	SetBkMode(hDC,TRANSPARENT);
 
     char c[1];
-	itoa(value,c,10);
+	_itoa_s(value,c,10);
 	TextOut(hDC, posX + offsetX, posY + offsetY, c, strlen(c));
 
 }
